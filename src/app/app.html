@@ -1,0 +1,28 @@
+<header class="navbar">
+  <div class="logo">ENEBA CLON</div>
+  <input type="text" placeholder="Buscar juegos, tarjetas regalo, software..." class="search-bar" />
+  <div class="actions">
+    <div class="cart">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-badge">{{ cartCount }}</span>
+    </div>
+    <button class="btn-login">Iniciar Sesión</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Los mejores juegos al mejor precio</h1>
+  </section>
+
+  <section class="games-grid">
+    @for (game of featuredGames; track game.id) {
+      <app-tarjeta-juego 
+  [game]="game" 
+  (addToCart)="handleAddToCart($event)">
+</app-tarjeta-juego>
+    } @empty {
+      <p>No hay juegos disponibles en este momento.</p>
+    }
+  </section>
+</main>

@@ -1,0 +1,34 @@
+<div class="card-container" (mouseenter)="toggleFlip(true)" (mouseleave)="toggleFlip(false)">
+  
+  <div class="card-inner" [class.flipped]="isFlipped">
+    
+    <div class="card-front">
+      <img [src]="game.imageUrl" [alt]="game.title" class="cover" />
+      <div class="short-info">
+        <h3 class="title">{{ game.title }}</h3>
+      </div>
+    </div>
+    
+    <div class="card-back">
+      <div class="back-details">
+        <span class="platform">{{ game.platform }}</span>
+        <h3 class="title">{{ game.title }}</h3>
+        
+        <div class="pricing">
+          @if (game.discount) {
+            <span class="discount">-{{ game.discount }}%</span>
+          }
+          <div class="prices">
+            @if (game.originalPrice) {
+              <span class="original">${{ game.originalPrice }}</span>
+            }
+            <span class="current">${{ game.price }}</span>
+          </div>
+        </div>
+        
+        <button class="btn-buy" (click)="onAddToCart($event)">Añadir al Carrito</button>
+      </div>
+    </div>
+    
+  </div>
+</div>

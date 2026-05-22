@@ -1,0 +1,147 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* 1. Contenedor con Perspectiva: Obligatorio para el 3D */
+.card-container {
+  background-color: transparent;
+  perspective: 1000px; /* Determina qué tan 3D se ve */
+  height: 300px; /* Ajusta la altura a tu gusto */
+  cursor: pointer;
+}
+
+/* 2. El elemento que realmente gira (su hijo) */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s; /* Velocidad del giro */
+  transform-style: preserve-3d; /* Imprescindible para preservar el 3D */
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  border-radius: 8px;
+}
+
+/* Clase Angular condicional: Girar 180 grados en el eje Y */
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* 3. Estilos comunes para ambas caras (delantera y trasera) */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Oculta la parte trasera cuando está dada la vuelta */
+  backface-visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- ESTILOS DE LA CARA DELANTERA (FRONT) --- */
+.card-front {
+  background: #1a1a24;
+  color: white;
+}
+
+.cover {
+  width: 100%;
+  height: 80%; /* La imagen ocupa la mayor parte */
+  object-fit: cover;
+}
+
+.short-info {
+  padding: 8px;
+  background: #12121a;
+  flex-grow: 1;
+}
+
+.title {
+  font-size: 0.9rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: white;
+  font-family: sans-serif;
+}
+
+/* --- ESTILOS DE LA CARA TRASERA (BACK) --- */
+.card-back {
+  background: #12121a;
+  color: white;
+  transform: rotateY(180deg); /* Inicialmente está girada */
+  padding: 15px;
+  box-sizing: border-box;
+  justify-content: center; /* Centramos el contenido */
+  align-items: center;
+  border: 1px solid #7a22f2; /* Borde del color del botón */
+}
+
+.back-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.platform {
+  font-size: 0.75rem;
+  color: #a1a1b5;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.pricing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.discount {
+  background: #f26f22;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.original {
+  text-decoration: line-through;
+  color: #a1a1b5;
+  font-size: 0.75rem;
+}
+
+.current {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.btn-buy {
+  background: #7a22f2; /* Color morado ENEBA */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.btn-buy:hover {
+  background: #631bc4;
+}

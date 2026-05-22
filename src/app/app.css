@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  background-color: #0b0b12;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #12121a;
+  border-bottom: 1px solid #232330;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f26f22;
+  letter-spacing: 1px;
+}
+
+.search-bar {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 20px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #232330;
+  color: white;
+  outline: none;
+}
+
+.search-bar::placeholder {
+  color: #a1a1b5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cart {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #f26f22;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.btn-login {
+  background: transparent;
+  border: 1px solid #f26f22;
+  color: #f26f22;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-login:hover {
+  background: #f26f22;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
